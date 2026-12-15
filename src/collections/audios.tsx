@@ -22,11 +22,18 @@ const GROUPES: Record<string, { section: string; categorie: string }> = {
   avant: { section: "moments", categorie: "Avant" },
   pendant: { section: "moments", categorie: "Pendant" },
   apres: { section: "moments", categorie: "Après" },
+  // V2 : nouvelles catégories (« Confiance » et « Concentration » restent
+  // séparées en base ; l'appli les réunit dans une seule carte).
+  histoires: { section: "quotidien", categorie: "Les petites histoires EquiMood" },
+  plusloin: { section: "quotidien", categorie: "Pour aller plus loin" },
 };
 
 /**
  * Collection "Audios" (path: audios).
- * - Choisir une catégorie parmi les 6 (3 « À la maison » + 3 « En concours »).
+ * - Choisir une catégorie parmi les 8 (5 « À la maison » / Respirer + 3
+ *   « En concours »). « Pour aller plus loin » s'affiche depuis l'écran
+ *   Respirer (pas de carte dans l'onglet Audios) et reste trouvable par la
+ *   recherche.
  * - Déposer un fichier audio (optionnel) -> uploadé dans Storage, l'URL est
  *   stockée dans `url`. Laisser vide = audio « à venir ».
  * - `section`, `categorie` et `disponible` sont remplis automatiquement.
@@ -72,6 +79,8 @@ export const audiosCollection = buildCollection<AudioDoc>({
         avant: "En concours · Avant",
         pendant: "En concours · Pendant",
         apres: "En concours · Après",
+        histoires: "À la maison · Les petites histoires EquiMood",
+        plusloin: "Respirer · Pour aller plus loin",
       },
     },
     type: {
