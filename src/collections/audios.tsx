@@ -34,8 +34,12 @@ const GROUPES: Record<string, { section: string; categorie: string }> = {
  *   « En concours »). « Pour aller plus loin » s'affiche depuis l'écran
  *   Respirer (pas de carte dans l'onglet Audios) et reste trouvable par la
  *   recherche.
- * - Déposer un fichier audio (optionnel) -> uploadé dans Storage, l'URL est
- *   stockée dans `url`. Laisser vide = audio « à venir ».
+ * - Déposer un fichier audio (optionnel) -> uploadé dans Storage. Le CHEMIN
+ *   du fichier (ex. `audios/respiration.mp3`) est stocké dans `url` — plus de
+ *   lien de téléchargement permanent (`storeUrl: false`). L'appli obtient un
+ *   lien temporaire signé via la Cloud Function `getAudioUrl`. Laisser vide =
+ *   audio « à venir ». Les audios déjà en base gardent leur ancien lien : la
+ *   fonction sait lire les deux formats.
  * - `section`, `categorie` et `disponible` sont remplis automatiquement.
  */
 export const audiosCollection = buildCollection<AudioDoc>({
@@ -103,7 +107,7 @@ export const audiosCollection = buildCollection<AudioDoc>({
       storage: {
         storagePath: "audios",
         acceptedFiles: ["audio/*"],
-        storeUrl: true,
+        storeUrl: false, // Chemin seulement, pas de lien permanent.
       },
     },
     disponible: {
