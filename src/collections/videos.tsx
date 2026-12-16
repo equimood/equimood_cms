@@ -13,9 +13,14 @@ export type VideoDoc = {
 
 /**
  * Collection "Vidéos" (path: videos) -> écran EQUI TV de l'app.
- * - Déposer un fichier MP4 -> uploadé dans Storage, l'URL est stockée dans
- *   `videoUrl` (lu et joué in-app).
- * - Miniature optionnelle (image) -> `thumbnailUrl`.
+ * - Déposer un fichier MP4 -> uploadé dans Storage. Le CHEMIN du fichier
+ *   (ex. `videos/interview.mp4`) est stocké dans `videoUrl` — plus de lien de
+ *   téléchargement permanent (`storeUrl: false`). L'appli obtient un lien
+ *   temporaire signé via la Cloud Function `getVideoUrl`.
+ * - Miniature optionnelle (image) -> `thumbnailUrl` (chemin aussi, lien signé
+ *   via `getVideoThumbnailUrls`).
+ * - Les vidéos déjà en base gardent leur ancien lien : la fonction sait lire
+ *   les deux formats.
  * - `createdAt` est rempli automatiquement à la création (tri du plus récent).
  */
 export const videosCollection = buildCollection<VideoDoc>({
@@ -57,13 +62,13 @@ export const videosCollection = buildCollection<VideoDoc>({
     },
     videoUrl: {
       name: "Fichier vidéo",
-      description: "Déposer un MP4. Uploadé dans Storage, joué dans l'app.",
+      description: "Déposer un MP4. Uploadé dans Storage, lu dans l'app via un lien temporaire.",
       dataType: "string",
       validation: { required: true },
       storage: {
         storagePath: "videos",
         acceptedFiles: ["video/*"],
-        storeUrl: true,
+        storeUrl: false, // Chemin seulement, pas de lien permanent.
       },
     },
     thumbnailUrl: {
@@ -73,7 +78,7 @@ export const videosCollection = buildCollection<VideoDoc>({
       storage: {
         storagePath: "videos/thumbnails",
         acceptedFiles: ["image/*"],
-        storeUrl: true,
+        storeUrl: false, // Chemin seulement, pas de lien permanent.
       },
     },
     createdAt: {
