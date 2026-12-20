@@ -9,6 +9,7 @@ import { usersCollection } from "./collections/users";
 
 // ⚠️ Whitelist d'emails autorisés à accéder au CMS.
 const ADMIN_EMAILS = [
+  "equimood.app@gmail.com",
   "emiliecolli@orange.fr",
   "dahmoun.jason@gmail.com",
   "contact@depanncar.com",
